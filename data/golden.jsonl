@@ -1,0 +1,30 @@
+{"id": "t01", "text": "I was charged twice for my subscription this month. Please refund the extra payment.", "expected": "billing"}
+{"id": "t02", "text": "Can I get an invoice with my company's VAT number on it?", "expected": "billing"}
+{"id": "t03", "text": "My credit card expired. How do I update the payment method?", "expected": "billing"}
+{"id": "t04", "text": "Why did my monthly price go up from $10 to $12?", "expected": "billing"}
+{"id": "t05", "text": "I cancelled last week but you still took money from my account.", "expected": "billing"}
+{"id": "t06", "text": "Do you offer a student discount on the annual plan?", "expected": "billing"}
+{"id": "t07", "text": "The app crashes every time I open the settings page on Android.", "expected": "technical"}
+{"id": "t08", "text": "Export to PDF produces a blank file.", "expected": "technical"}
+{"id": "t09", "text": "The website shows a 500 error when I click Save.", "expected": "technical"}
+{"id": "t10", "text": "Sync between my phone and laptop stopped working after the update.", "expected": "technical"}
+{"id": "t11", "text": "Notifications are not showing up even though they are turned on.", "expected": "technical"}
+{"id": "t12", "text": "The page is extremely slow to load, it takes about a minute.", "expected": "technical"}
+{"id": "t13", "text": "I forgot my password and the reset email never arrives.", "expected": "account"}
+{"id": "t14", "text": "How do I change the email address on my profile?", "expected": "account"}
+{"id": "t15", "text": "Please delete my account and all my data.", "expected": "account"}
+{"id": "t16", "text": "My account is locked after too many login attempts.", "expected": "account"}
+{"id": "t17", "text": "Can I add a second user to my team workspace?", "expected": "account"}
+{"id": "t18", "text": "I want to turn on two-factor authentication.", "expected": "account"}
+{"id": "t19", "text": "My package was supposed to arrive Monday and it is still not here.", "expected": "shipping"}
+{"id": "t20", "text": "The tracking number you sent me doesn't work.", "expected": "shipping"}
+{"id": "t21", "text": "Can you ship to Canada, and how long does delivery take?", "expected": "shipping"}
+{"id": "t22", "text": "The box arrived damaged and the item inside is broken.", "expected": "shipping"}
+{"id": "t23", "text": "I need to change the delivery address on an order I placed yesterday.", "expected": "shipping"}
+{"id": "t24", "text": "I received the wrong item in my order.", "expected": "shipping"}
+{"id": "t25", "text": "Just wanted to say your support team was great, thanks!", "expected": "other"}
+{"id": "t26", "text": "Are you hiring for remote positions?", "expected": "other"}
+{"id": "t27", "text": "It would be nice if the app had a dark mode.", "expected": "other"}
+{"id": "t28", "text": "What are your office hours?", "expected": "other"}
+{"id": "t29", "text": "Do you have a partnership program for resellers?", "expected": "other"}
+{"id": "t30", "text": "I'd like to give feedback about the new logo.", "expected": "other"}

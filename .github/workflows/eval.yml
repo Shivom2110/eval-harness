@@ -1,0 +1,58 @@
+name: LLM eval
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:   # "Run workflow" button in the Actions tab
+    inputs:
+      live:
+        description: "Also run the real LLM eval (free Llama 3.2 via Ollama, takes a few minutes)"
+        type: boolean
+        default: false
+
+jobs:
+  eval-mock:
+    # Runs on every pull request. Free, no API key. A FAIL here blocks the merge
+    # once this check is marked "required" in the branch protection settings.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Unit tests
+        run: python -m pytest -q
+      - name: Regression eval (mock)
+        run: python src/run_eval.py --mode mock
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results-mock
+          path: results/
+
+  eval-ollama:
+    # Only when someone presses "Run workflow" and ticks "live".
+    # Installs Ollama on the GitHub runner and runs a free open model. No API key.
+    if: github.event_name == 'workflow_dispatch' && inputs.live
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Install Ollama and download the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/tags > /dev/null && break; sleep 1; done
+          ollama pull llama3.2
+      - name: Regression eval (real LLM)
+        run: python src/run_eval.py --mode ollama
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results-ollama
+          path: results/
