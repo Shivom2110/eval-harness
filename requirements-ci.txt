@@ -1,0 +1,2 @@
+# Minimal dependencies for CI: the harness itself uses only the Python standard library.
+pytest>=8.0

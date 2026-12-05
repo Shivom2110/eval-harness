@@ -1,3 +1,76 @@
 {
-  "mock": 0.967
+  "mock": 0.967,
+  "schema_version": 2,
+  "records": {
+    "mock/golden": {
+      "accuracy": 0.9666666666666667,
+      "correct": 29,
+      "total": 30,
+      "mode": "mock",
+      "model": null,
+      "prompt_version": null,
+      "prompt_sha256": null,
+      "dataset": "golden",
+      "dataset_sha256": "c331433201253c368243fc1a9b627ed5f4e70c3251087118e84c58eb4e465e2e",
+      "recorded_at": "2026-12-05T02:02:06+00:00",
+      "git_commit": "8276e8f",
+      "run_id": "20261205T020206Z-9eaaee"
+    },
+    "ollama/llama3.2:3b/golden": {
+      "accuracy": 0.8666666666666667,
+      "correct": 26,
+      "total": 30,
+      "mode": "ollama",
+      "model": "llama3.2:3b",
+      "prompt_version": "v3",
+      "prompt_sha256": "5c6b3af88c0065a10dcbd58584f4216ee3ea439cc26e1e06234195f16369bb7a",
+      "dataset": "golden",
+      "dataset_sha256": "c331433201253c368243fc1a9b627ed5f4e70c3251087118e84c58eb4e465e2e",
+      "recorded_at": "2026-12-05T02:14:59+00:00",
+      "git_commit": "8276e8f",
+      "run_id": "20261205T021459Z-a48424"
+    },
+    "ollama/qwen2.5:3b/golden": {
+      "accuracy": 0.9333333333333333,
+      "correct": 28,
+      "total": 30,
+      "mode": "ollama",
+      "model": "qwen2.5:3b",
+      "prompt_version": "v3",
+      "prompt_sha256": "5c6b3af88c0065a10dcbd58584f4216ee3ea439cc26e1e06234195f16369bb7a",
+      "dataset": "golden",
+      "dataset_sha256": "c331433201253c368243fc1a9b627ed5f4e70c3251087118e84c58eb4e465e2e",
+      "recorded_at": "2026-12-05T02:15:29+00:00",
+      "git_commit": "8276e8f",
+      "run_id": "20261205T021529Z-cfe68e"
+    },
+    "ollama/llama3.2:3b/expanded-test": {
+      "accuracy": 0.9166666666666666,
+      "correct": 55,
+      "total": 60,
+      "mode": "ollama",
+      "model": "llama3.2:3b",
+      "prompt_version": "v3",
+      "prompt_sha256": "5c6b3af88c0065a10dcbd58584f4216ee3ea439cc26e1e06234195f16369bb7a",
+      "dataset": "expanded-test",
+      "dataset_sha256": "56180f7576315503dc291f847e7e89234e4217cae7a2f57e488f21ea446c2dd6",
+      "recorded_at": "2026-12-05T02:15:57+00:00",
+      "git_commit": "8276e8f",
+      "run_id": "20261205T021557Z-e49376"
+    },
+    "ollama/qwen2.5:3b/expanded-test": {
+      "accuracy": 0.85,
+      "correct": 51,
+      "total": 60,
+      "mode": "ollama",
+      "model": "qwen2.5:3b",
+      "prompt_version": "v3",
+      "prompt_sha256": "5c6b3af88c0065a10dcbd58584f4216ee3ea439cc26e1e06234195f16369bb7a",
+      "dataset": "expanded-test",
+      "dataset_sha256": "56180f7576315503dc291f847e7e89234e4217cae7a2f57e488f21ea446c2dd6",
+      "recorded_at": "2026-12-05T02:16:52+00:00",
+      "git_commit": "8276e8f",
+      "run_id": "20261205T021652Z-5f6d36"
+    }
+  }
 }
