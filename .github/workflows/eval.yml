@@ -1,58 +1,82 @@
 name: LLM eval
 
+# Fast, free, deterministic checks on every pull request and every push to main.
+# The real-LLM regression check lives in llm-eval.yml.
 on:
   pull_request:
   push:
     branches: [main]
-  workflow_dispatch:   # "Run workflow" button in the Actions tab
-    inputs:
-      live:
-        description: "Also run the real LLM eval (free Llama 3.2 via Ollama, takes a few minutes)"
-        type: boolean
-        default: false
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   eval-mock:
-    # Runs on every pull request. Free, no API key. A FAIL here blocks the merge
-    # once this check is marked "required" in the branch protection settings.
+    # Mark this check "required" in branch protection to block merging a regression.
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-ci.txt
+
+      - name: Validate datasets
+        run: python src/validate_dataset.py
+
       - name: Unit tests
-        run: python -m pytest -q
+        run: |
+          mkdir -p results
+          python -m pytest -q --junitxml=results/junit.xml
+
+      - name: Fetch the accepted baseline from the base branch
+        # A PR may raise baseline.json, but the gate always also checks the base branch's
+        # accepted baseline, and the strictest one wins. Lowering the file cannot help a PR pass.
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo '{}' > results/base_baseline.json
+          if [ -n "$BASE_REF" ]; then
+            git fetch --no-tags --depth=1 origin "refs/heads/$BASE_REF" \
+              && git show FETCH_HEAD:baseline.json > results/base_baseline.json \
+              || echo '{}' > results/base_baseline.json
+          fi
+          cat results/base_baseline.json
+
       - name: Regression eval (mock)
-        run: python src/run_eval.py --mode mock
+        run: >
+          python src/run_eval.py --mode mock
+          --baseline-file baseline.json --baseline-file results/base_baseline.json
+          --output results/eval-mock.json
+
+      - name: Gate self-test (a broken classifier must fail)
+        # Runs the controlled broken variant (billing rule off). If this ever exits 0,
+        # the gate has stopped catching regressions and the check goes red.
+        run: |
+          set +e
+          python src/run_eval.py --mode mock --mock-variant broken-billing \
+            --results-dir results/selftest --output results/selftest-broken-billing.json
+          code=$?
+          set -e
+          echo "broken-billing exit code: $code (expected 1)"
+          test "$code" -eq 1
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: eval-results-mock
           path: results/
-
-  eval-ollama:
-    # Only when someone presses "Run workflow" and ticks "live".
-    # Installs Ollama on the GitHub runner and runs a free open model. No API key.
-    if: github.event_name == 'workflow_dispatch' && inputs.live
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - name: Install Ollama and download the model
-        run: |
-          curl -fsSL https://ollama.com/install.sh | sh
-          (ollama serve > ollama.log 2>&1 &)
-          for i in $(seq 1 30); do curl -sf http://localhost:11434/api/tags > /dev/null && break; sleep 1; done
-          ollama pull llama3.2
-      - name: Regression eval (real LLM)
-        run: python src/run_eval.py --mode ollama
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: eval-results-ollama
-          path: results/
+          if-no-files-found: warn

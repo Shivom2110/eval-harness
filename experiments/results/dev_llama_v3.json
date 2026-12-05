@@ -1,0 +1,772 @@
+{
+  "run_id": "20261205T020656Z-023d01",
+  "timestamp": "2026-12-05T02:06:56+00:00",
+  "kind": "real",
+  "experiment": "dev_llama_v3",
+  "mode": "ollama",
+  "model": "llama3.2:3b",
+  "prompt_version": "v3",
+  "prompt_status": "production",
+  "prompt_sha256": "5c6b3af88c0065a10dcbd58584f4216ee3ea439cc26e1e06234195f16369bb7a",
+  "mock_variant": null,
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "timeout_s": 120,
+    "retries": 1,
+    "structured_output": true,
+    "warmup": {
+      "status": "ok",
+      "latency_ms": 4622.872834093869
+    }
+  },
+  "dataset": {
+    "id": "expanded-dev",
+    "name": "expanded",
+    "split": "dev",
+    "path": "data/expanded.jsonl",
+    "size": 40,
+    "sha256": "e22c7c00af041ae2fdf99e2d5eb7d1d2506d9dce941dd34a3e3c0c07ade07b3d"
+  },
+  "environment": {
+    "python": "3.12.1",
+    "platform": "macOS-15.0.1-arm64-arm-64bit",
+    "git_commit": "8276e8f",
+    "ollama_version": "0.40.21",
+    "ollama_host": "http://localhost:11434"
+  },
+  "baseline": {
+    "key": "ollama/llama3.2:3b/expanded-dev",
+    "record": null,
+    "files": [
+      "/Users/shaanferoz/eval-harness/baseline.json"
+    ]
+  },
+  "metrics": {
+    "total": 40,
+    "correct": 39,
+    "incorrect": 1,
+    "accuracy": 0.975,
+    "recall_per_label": {
+      "billing": 0.875,
+      "technical": 1.0,
+      "account": 1.0,
+      "shipping": 1.0,
+      "other": 1.0
+    },
+    "precision_per_label": {
+      "billing": 1.0,
+      "technical": 1.0,
+      "account": 1.0,
+      "shipping": 0.8888888888888888,
+      "other": 1.0
+    },
+    "confusion_matrix": {
+      "rows": [
+        "billing",
+        "technical",
+        "account",
+        "shipping",
+        "other"
+      ],
+      "columns": [
+        "billing",
+        "technical",
+        "account",
+        "shipping",
+        "other",
+        "invalid"
+      ],
+      "matrix": {
+        "billing": {
+          "billing": 7,
+          "technical": 0,
+          "account": 0,
+          "shipping": 1,
+          "other": 0,
+          "invalid": 0
+        },
+        "technical": {
+          "billing": 0,
+          "technical": 8,
+          "account": 0,
+          "shipping": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "account": {
+          "billing": 0,
+          "technical": 0,
+          "account": 8,
+          "shipping": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "shipping": {
+          "billing": 0,
+          "technical": 0,
+          "account": 0,
+          "shipping": 8,
+          "other": 0,
+          "invalid": 0
+        },
+        "other": {
+          "billing": 0,
+          "technical": 0,
+          "account": 0,
+          "shipping": 0,
+          "other": 8,
+          "invalid": 0
+        }
+      }
+    },
+    "invalid_responses": 0,
+    "infra_errors": 0
+  },
+  "latency": {
+    "avg_ms": 1369.5565125439316,
+    "median_ms": 1194.9746462050825,
+    "p95_ms": 1978.1709159724414,
+    "max_ms": 5791.686000302434,
+    "total_runtime_s": 54.88138158293441
+  },
+  "gates": {
+    "min_quality": {
+      "passed": true,
+      "threshold": 0.8,
+      "accuracy": 0.975
+    },
+    "regression": {
+      "passed": null,
+      "baseline_accuracy": null,
+      "max_drop": 0.05,
+      "floor": null,
+      "delta_pp": null
+    },
+    "dataset_identity": {
+      "passed": null,
+      "reason": "baseline has no dataset hash (legacy or none)"
+    },
+    "failures": [],
+    "passed": true
+  },
+  "result": "PASS",
+  "errors": [],
+  "rows": [
+    {
+      "id": "e001",
+      "text": "I was billed $49 but my plan is $29/month. Can you fix the charge?",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "billing",
+      "status": "ok",
+      "latency_ms": 945.1559577137232,
+      "error": null,
+      "raw": "{\n  \"label\": \"billing\"\n}",
+      "correct": true
+    },
+    {
+      "id": "e002",
+      "text": "hey so i got charged again after i cancelled?? want my money back",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "informal",
+        "complaint"
+      ],
+      "predicted": "billing",
+      "status": "ok",
+      "latency_ms": 1190.9250002354383,
+      "error": null,
+      "raw": "{ \"label\": \"billing\" }",
+      "correct": true
+    },
+    {
+      "id": "e003",
+      "text": "Pls send me a recipt for my last purchace, need it for expenses",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "typo",
+        "informal"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 1082.2552079334855,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": false
+    },
+    {
+      "id": "e004",
+      "text": "Our company card was declined when renewing. We updated the card, can you retry the payment?",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "multi_sentence"
+      ],
+      "predicted": "billing",
+      "status": "ok",
+      "latency_ms": 1127.4220407940447,
+      "error": null,
+      "raw": "{ \"label\": \"billing\" }",
+      "correct": true
+    },
+    {
+      "id": "e005",
+      "text": "The checkout page says the coupon code SPRING20 is invalid, but it was in your email. Can you apply the discount manually?",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "overlap",
+        "ambiguous",
+        "multi_sentence"
+      ],
+      "predicted": "billing",
+      "status": "ok",
+      "latency_ms": 1320.490667130798,
+      "error": null,
+      "raw": "{ \"label\": \"billing\" }",
+      "correct": true
+    },
+    {
+      "id": "e006",
+      "text": "I see a pending authorization of $1 on my bank statement from you. What is it?",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "edge_case"
+      ],
+      "predicted": "billing",
+      "status": "ok",
+      "latency_ms": 1028.4838750958443,
+      "error": null,
+      "raw": "{ \"label\": \"billing\" }",
+      "correct": true
+    },
+    {
+      "id": "e007",
+      "text": "Your account page shows I owe $0 but my bank shows two payments to you on May 3.",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "misleading_keyword",
+        "overlap"
+      ],
+      "predicted": "billing",
+      "status": "ok",
+      "latency_ms": 1858.5955421440303,
+      "error": null,
+      "raw": "{ \"label\": \"billing\" }",
+      "correct": true
+    },
+    {
+      "id": "e008",
+      "text": "Is sales tax included in the price or added at checkout?",
+      "expected": "billing",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "billing",
+      "status": "ok",
+      "latency_ms": 1440.156209282577,
+      "error": null,
+      "raw": "{ \"label\": \"billing\" }",
+      "correct": true
+    },
+    {
+      "id": "e021",
+      "text": "The app freezes on the loading screen after the latest iOS update.",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1371.385334059596,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e022",
+      "text": "when i click 'download report' nothing happens. tried chrome and firefox",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "informal"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1023.090542294085,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e023",
+      "text": "Getting 'Error 403: Forbidden' when calling the /orders API endpoint with a valid key.",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "edge_case",
+        "misleading_keyword"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1496.220916043967,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e024",
+      "text": "The search bar returns no results even for products I know exist.",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1073.950707912445,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e025",
+      "text": "Your payment page won't load, it just spins forever so I can't pay my bill.",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "misleading_keyword",
+        "ambiguous"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1201.9671672023833,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e026",
+      "text": "Dark mode makes all the text invisible on the dashboard.",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "misleading_keyword"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1434.330957941711,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e027",
+      "text": "Teh images in my uploaded gallery are all showing as broken links.",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "typo"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1182.5179578736424,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e028",
+      "text": "Since yesterday the mobile app logs me out every few minutes. My password is fine, it just kicks me out.",
+      "expected": "technical",
+      "split": "dev",
+      "tags": [
+        "overlap",
+        "multi_sentence"
+      ],
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 1314.8145419545472,
+      "error": null,
+      "raw": "{ \"label\": \"technical\" }",
+      "correct": true
+    },
+    {
+      "id": "e041",
+      "text": "How do I reset my password? I don't get the email.",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 995.8281251601875,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e042",
+      "text": "can u change my username, i made a typo when signing up",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "informal"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 887.3675419017673,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e043",
+      "text": "I want to transfer ownership of our workspace to my colleague before I leave the company.",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 1215.9741669893265,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e044",
+      "text": "My account got locked after I typed the wrong code a few times.",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 948.8500002771616,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e045",
+      "text": "Please remove my old phone number from my profile, I don't have access to it anymore.",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 1058.5910826921463,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e046",
+      "text": "I accidentally created two accounts with different emails. Can you merge them?",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "multi_sentence"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 852.4963338859379,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e047",
+      "text": "someone else logged into my acount from another country, i think i got hacked",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "typo",
+        "informal",
+        "complaint"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 847.2274583764374,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e048",
+      "text": "Cancel my membership and delete everything you have on me.",
+      "expected": "account",
+      "split": "dev",
+      "tags": [
+        "ambiguous",
+        "overlap"
+      ],
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 842.4465833231807,
+      "error": null,
+      "raw": "{ \"label\": \"account\" }",
+      "correct": true
+    },
+    {
+      "id": "e061",
+      "text": "My order has said 'out for delivery' for three days.",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "clear",
+        "complaint"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 1199.0242921747267,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e062",
+      "text": "wheres my stuff?? ordered 2 weeks ago",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "informal",
+        "complaint"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 965.9814168699086,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e063",
+      "text": "The courier left my parcel at the wrong house.",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 997.270124964416,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e064",
+      "text": "Do you ship to PO boxes?",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 874.6097907423973,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e065",
+      "text": "One of the three items in my order was missing from the box.",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 874.4457918219268,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e066",
+      "text": "Can I pick up my order in store instead of having it delivered?",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "edge_case"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 1339.4651249982417,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e067",
+      "text": "The package came but the charger inside was the wrong model.",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "misleading_keyword"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 3387.175749987364,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e068",
+      "text": "Tracking shows delivered but I never received anything. Can someone check with the driver?",
+      "expected": "shipping",
+      "split": "dev",
+      "tags": [
+        "multi_sentence",
+        "complaint"
+      ],
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 5791.686000302434,
+      "error": null,
+      "raw": "{ \"label\": \"shipping\" }",
+      "correct": true
+    },
+    {
+      "id": "e081",
+      "text": "Just wanted to say the new update looks amazing, great job team!",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1978.1709159724414,
+      "error": null,
+      "raw": "{\n  \"label\": \"other\"\n}",
+      "correct": true
+    },
+    {
+      "id": "e082",
+      "text": "Are you planning to release a Linux version?",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1426.3288751244545,
+      "error": null,
+      "raw": "{ \"label\": \"other\" }",
+      "correct": true
+    },
+    {
+      "id": "e083",
+      "text": "who do i talk to about a sponsorship for our school event",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "informal"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1458.9740419760346,
+      "error": null,
+      "raw": "{ \"label\": \"other\" }",
+      "correct": true
+    },
+    {
+      "id": "e084",
+      "text": "Is your company carbon neutral?",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1494.9172078631818,
+      "error": null,
+      "raw": "{ \"label\": \"other\" }",
+      "correct": true
+    },
+    {
+      "id": "e085",
+      "text": "I'm a journalist writing about subscription apps. Could someone from PR answer a few questions?",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "multi_sentence",
+        "misleading_keyword"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1460.8015837147832,
+      "error": null,
+      "raw": "{ \"label\": \"other\" }",
+      "correct": true
+    },
+    {
+      "id": "e086",
+      "text": "Where is your headquarters located?",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1382.4869580566883,
+      "error": null,
+      "raw": "{ \"label\": \"other\" }",
+      "correct": true
+    },
+    {
+      "id": "e087",
+      "text": "Do you have a partnership program for delivery companies?",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "misleading_keyword"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1245.7266668789089,
+      "error": null,
+      "raw": "{ \"label\": \"other\" }",
+      "correct": true
+    },
+    {
+      "id": "e088",
+      "text": "I love the product but please add more colour options for the cases.",
+      "expected": "other",
+      "split": "dev",
+      "tags": [
+        "clear"
+      ],
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 1164.6520420908928,
+      "error": null,
+      "raw": "{ \"label\": \"other\" }",
+      "correct": true
+    }
+  ]
+}

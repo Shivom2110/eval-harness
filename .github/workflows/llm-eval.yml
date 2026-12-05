@@ -1,0 +1,116 @@
+name: LLM eval (real model)
+
+# Real LLM regression check with a free local model in Ollama. No API keys or secrets.
+#  - Automatically on pull requests that change the classifier, the prompts, the
+#    evaluation logic, the data, the baselines or the dependencies.
+#  - Manually from the Actions tab ("Run workflow"), with a model and dataset of your choice.
+on:
+  pull_request:
+    paths:
+      - "src/classifier.py"
+      - "src/prompts.py"
+      - "src/run_eval.py"
+      - "src/dataset.py"
+      - "data/**"
+      - "baseline.json"
+      - "requirements*.txt"
+      - ".github/workflows/llm-eval.yml"
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Ollama model"
+        type: choice
+        options: ["llama3.2:3b", "qwen2.5:3b"]
+        default: "llama3.2:3b"
+      dataset:
+        description: "Dataset"
+        type: choice
+        options: ["golden", "expanded"]
+        default: "golden"
+      split:
+        description: "Split (expanded only)"
+        type: choice
+        options: ["all", "test", "dev"]
+        default: "all"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: llm-eval-${{ github.ref }}-${{ inputs.model || 'default' }}
+  cancel-in-progress: true
+
+jobs:
+  eval-ollama:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      OLLAMA_MODEL: ${{ inputs.model || 'llama3.2:3b' }}
+      DATASET: ${{ inputs.dataset || 'golden' }}
+      SPLIT: ${{ inputs.split || 'all' }}
+      OLLAMA_MODELS: ${{ github.workspace }}/.ollama-models
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-ci.txt
+
+      - name: Cache the model download
+        uses: actions/cache@v4
+        with:
+          path: .ollama-models
+          key: ollama-${{ runner.os }}-${{ env.OLLAMA_MODEL }}
+
+      - name: Install Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          # The installer may start a system service; run our own server instead so the
+          # model cache directory above is used.
+          sudo systemctl stop ollama 2>/dev/null || true
+          ollama --version
+
+      - name: Start Ollama and wait until it is ready
+        run: |
+          mkdir -p "$OLLAMA_MODELS" results
+          nohup ollama serve > results/ollama.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -sf http://localhost:11434/api/version; then echo; echo "ready after ${i}s"; exit 0; fi
+            sleep 1
+          done
+          echo "Ollama did not start"; cat results/ollama.log; exit 1
+
+      - name: Download the model
+        run: ollama pull "$OLLAMA_MODEL"
+
+      - name: Fetch the accepted baseline from the base branch
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          echo '{}' > results/base_baseline.json
+          if [ -n "$BASE_REF" ]; then
+            git fetch --no-tags --depth=1 origin "refs/heads/$BASE_REF" \
+              && git show FETCH_HEAD:baseline.json > results/base_baseline.json \
+              || echo '{}' > results/base_baseline.json
+          fi
+
+      - name: Regression eval (real LLM)
+        run: >
+          python src/run_eval.py --mode ollama --model "$OLLAMA_MODEL"
+          --dataset "$DATASET" --split "$SPLIT" --timeout 300
+          --baseline-file baseline.json --baseline-file results/base_baseline.json
+          --output results/eval-ollama.json
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-results-ollama
+          path: results/
+          if-no-files-found: warn
