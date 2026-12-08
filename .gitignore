@@ -1,4 +1,30 @@
-results/
+# Local evaluation output (re-created by every run). Curated results live in experiments/results/.
+/results/
+
+# Python
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .venv/
+venv/
+env/
+*.egg-info/
+
+# Secrets and local config (none are needed by this project)
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Ollama models are downloaded separately and must never be committed
+.ollama/
+.ollama-models/
+*.gguf
+*.bin
+*.safetensors
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

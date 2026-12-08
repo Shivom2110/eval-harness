@@ -1,0 +1,493 @@
+{
+  "run_id": "20261205T020219Z-d3115c",
+  "timestamp": "2026-12-05T02:02:19+00:00",
+  "kind": "experimental",
+  "experiment": "B_mock_broken_billing",
+  "mode": "mock",
+  "model": null,
+  "prompt_version": null,
+  "prompt_status": null,
+  "prompt_sha256": null,
+  "mock_variant": "broken-billing",
+  "settings": {},
+  "dataset": {
+    "id": "golden",
+    "name": "golden",
+    "split": "all",
+    "path": "data/golden.jsonl",
+    "size": 30,
+    "sha256": "c331433201253c368243fc1a9b627ed5f4e70c3251087118e84c58eb4e465e2e"
+  },
+  "environment": {
+    "python": "3.12.1",
+    "platform": "macOS-15.0.1-arm64-arm-64bit",
+    "git_commit": "8276e8f"
+  },
+  "baseline": {
+    "key": "mock/golden",
+    "record": {
+      "accuracy": 0.9666666666666667,
+      "correct": 29,
+      "total": 30,
+      "mode": "mock",
+      "model": null,
+      "prompt_version": null,
+      "prompt_sha256": null,
+      "dataset": "golden",
+      "dataset_sha256": "c331433201253c368243fc1a9b627ed5f4e70c3251087118e84c58eb4e465e2e",
+      "recorded_at": "2026-12-05T02:02:06+00:00",
+      "git_commit": "8276e8f",
+      "run_id": "20261205T020206Z-9eaaee",
+      "source": "/Users/shaanferoz/eval-harness/baseline.json"
+    },
+    "files": [
+      "/Users/shaanferoz/eval-harness/baseline.json"
+    ]
+  },
+  "metrics": {
+    "total": 30,
+    "correct": 23,
+    "incorrect": 7,
+    "accuracy": 0.7666666666666667,
+    "recall_per_label": {
+      "billing": 0.0,
+      "technical": 1.0,
+      "account": 1.0,
+      "shipping": 1.0,
+      "other": 0.8333333333333334
+    },
+    "precision_per_label": {
+      "billing": null,
+      "technical": 1.0,
+      "account": 0.8571428571428571,
+      "shipping": 0.8571428571428571,
+      "other": 0.5
+    },
+    "confusion_matrix": {
+      "rows": [
+        "billing",
+        "technical",
+        "account",
+        "shipping",
+        "other"
+      ],
+      "columns": [
+        "billing",
+        "technical",
+        "account",
+        "shipping",
+        "other",
+        "invalid"
+      ],
+      "matrix": {
+        "billing": {
+          "billing": 0,
+          "technical": 0,
+          "account": 1,
+          "shipping": 0,
+          "other": 5,
+          "invalid": 0
+        },
+        "technical": {
+          "billing": 0,
+          "technical": 6,
+          "account": 0,
+          "shipping": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "account": {
+          "billing": 0,
+          "technical": 0,
+          "account": 6,
+          "shipping": 0,
+          "other": 0,
+          "invalid": 0
+        },
+        "shipping": {
+          "billing": 0,
+          "technical": 0,
+          "account": 0,
+          "shipping": 6,
+          "other": 0,
+          "invalid": 0
+        },
+        "other": {
+          "billing": 0,
+          "technical": 0,
+          "account": 0,
+          "shipping": 1,
+          "other": 5,
+          "invalid": 0
+        }
+      }
+    },
+    "invalid_responses": 0,
+    "infra_errors": 0
+  },
+  "latency": {
+    "avg_ms": 0.003498699516057968,
+    "median_ms": 0.0030624214559793472,
+    "p95_ms": 0.006624963134527206,
+    "max_ms": 0.025208108127117157,
+    "total_runtime_s": 0.0001467089168727398
+  },
+  "gates": {
+    "min_quality": {
+      "passed": false,
+      "threshold": 0.8,
+      "accuracy": 0.7666666666666667
+    },
+    "regression": {
+      "passed": false,
+      "baseline_accuracy": 0.9666666666666667,
+      "max_drop": 0.05,
+      "floor": 0.9166666666666666,
+      "delta_pp": -19.999999999999996
+    },
+    "dataset_identity": {
+      "passed": true,
+      "baseline_sha256": "c331433201253c368243fc1a9b627ed5f4e70c3251087118e84c58eb4e465e2e",
+      "current_sha256": "c331433201253c368243fc1a9b627ed5f4e70c3251087118e84c58eb4e465e2e"
+    },
+    "failures": [
+      "accuracy 0.767 is below the minimum 0.80",
+      "accuracy 0.767 dropped more than 0.05 below the baseline 0.967"
+    ],
+    "passed": false
+  },
+  "result": "FAIL",
+  "errors": [],
+  "rows": [
+    {
+      "id": "t01",
+      "text": "I was charged twice for my subscription this month. Please refund the extra payment.",
+      "expected": "billing",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.025208108127117157,
+      "error": null,
+      "raw": null,
+      "correct": false
+    },
+    {
+      "id": "t02",
+      "text": "Can I get an invoice with my company's VAT number on it?",
+      "expected": "billing",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.004457775503396988,
+      "error": null,
+      "raw": null,
+      "correct": false
+    },
+    {
+      "id": "t03",
+      "text": "My credit card expired. How do I update the payment method?",
+      "expected": "billing",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.00400003045797348,
+      "error": null,
+      "raw": null,
+      "correct": false
+    },
+    {
+      "id": "t04",
+      "text": "Why did my monthly price go up from $10 to $12?",
+      "expected": "billing",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.0032498501241207123,
+      "error": null,
+      "raw": null,
+      "correct": false
+    },
+    {
+      "id": "t05",
+      "text": "I cancelled last week but you still took money from my account.",
+      "expected": "billing",
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 0.006624963134527206,
+      "error": null,
+      "raw": null,
+      "correct": false
+    },
+    {
+      "id": "t06",
+      "text": "Do you offer a student discount on the annual plan?",
+      "expected": "billing",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.003458932042121887,
+      "error": null,
+      "raw": null,
+      "correct": false
+    },
+    {
+      "id": "t07",
+      "text": "The app crashes every time I open the settings page on Android.",
+      "expected": "technical",
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 0.003459397703409195,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t08",
+      "text": "Export to PDF produces a blank file.",
+      "expected": "technical",
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 0.003125052899122238,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t09",
+      "text": "The website shows a 500 error when I click Save.",
+      "expected": "technical",
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 0.0031669624149799347,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t10",
+      "text": "Sync between my phone and laptop stopped working after the update.",
+      "expected": "technical",
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 0.0035422854125499725,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t11",
+      "text": "Notifications are not showing up even though they are turned on.",
+      "expected": "technical",
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 0.0036670826375484467,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t12",
+      "text": "The page is extremely slow to load, it takes about a minute.",
+      "expected": "technical",
+      "predicted": "technical",
+      "status": "ok",
+      "latency_ms": 0.003582797944545746,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t13",
+      "text": "I forgot my password and the reset email never arrives.",
+      "expected": "account",
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 0.001875218003988266,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t14",
+      "text": "How do I change the email address on my profile?",
+      "expected": "account",
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 0.0022081658244132996,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t15",
+      "text": "Please delete my account and all my data.",
+      "expected": "account",
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 0.0022086314857006073,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t16",
+      "text": "My account is locked after too many login attempts.",
+      "expected": "account",
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 0.0019581057131290436,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t17",
+      "text": "Can I add a second user to my team workspace?",
+      "expected": "account",
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 0.0024582259356975555,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t18",
+      "text": "I want to turn on two-factor authentication.",
+      "expected": "account",
+      "predicted": "account",
+      "status": "ok",
+      "latency_ms": 0.002333894371986389,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t19",
+      "text": "My package was supposed to arrive Monday and it is still not here.",
+      "expected": "shipping",
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 0.0009997747838497162,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t20",
+      "text": "The tracking number you sent me doesn't work.",
+      "expected": "shipping",
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 0.001084059476852417,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t21",
+      "text": "Can you ship to Canada, and how long does delivery take?",
+      "expected": "shipping",
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 0.0011669471859931946,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t22",
+      "text": "The box arrived damaged and the item inside is broken.",
+      "expected": "shipping",
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 0.001375097781419754,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t23",
+      "text": "I need to change the delivery address on an order I placed yesterday.",
+      "expected": "shipping",
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 0.0012917444109916687,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t24",
+      "text": "I received the wrong item in my order.",
+      "expected": "shipping",
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 0.0015003606677055359,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t25",
+      "text": "Just wanted to say your support team was great, thanks!",
+      "expected": "other",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.0034580007195472717,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t26",
+      "text": "Are you hiring for remote positions?",
+      "expected": "other",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.0029997900128364563,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t27",
+      "text": "It would be nice if the app had a dark mode.",
+      "expected": "other",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.0032498501241207123,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t28",
+      "text": "What are your office hours?",
+      "expected": "other",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.002874992787837982,
+      "error": null,
+      "raw": null,
+      "correct": true
+    },
+    {
+      "id": "t29",
+      "text": "Do you have a partnership program for resellers?",
+      "expected": "other",
+      "predicted": "shipping",
+      "status": "ok",
+      "latency_ms": 0.0012079253792762756,
+      "error": null,
+      "raw": null,
+      "correct": false
+    },
+    {
+      "id": "t30",
+      "text": "I'd like to give feedback about the new logo.",
+      "expected": "other",
+      "predicted": "other",
+      "status": "ok",
+      "latency_ms": 0.0031669624149799347,
+      "error": null,
+      "raw": null,
+      "correct": true
+    }
+  ]
+}
